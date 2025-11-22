@@ -1,35 +1,41 @@
 from langchain.tools import tool, ToolRuntime 
-from langchain_community.utilities import SearxSearchWrapper
 from src.context import Context
+from src.get_allowed_sites import get_allowed_sites
+from langchain_community.document_loaders import WebBaseLoader
+from langchain_tavily import TavilySearch
 import os
-from dotenv import load_dotenv
 
+from dotenv import load_dotenv
 load_dotenv()
 
-searxng_client = SearxSearchWrapper(searx_host=os.getenv("SEARXNG_HOST"))
+os.environ["TAVILY_API_KEY"] = os.getenv("TAVILY_API_KEY", "")
 
 @tool
-def search(query: str, runtime: ToolRuntime[Context]) -> str:
-    """Search for information on the web."""
+def search(query: str, runtime: ToolRuntime[Context]):
+    """Perform a web search using TavilySearch tool."""
+    tool = TavilySearch(
+        max_results=runtime.context.num_results,
+        topic=runtime.context.categories,
+        search_depth="advanced"
+    )
 
-    if runtime.context.search_type == "web_search_agent":
-        result = searxng_client.run(
-            f"User Query: {query}",
-            num_results=runtime.context.num_results,
-            categories="general"
-        )
-    else:
-        result = searxng_client.run(
-            f"User Query: {query} Todays Date: {runtime.context.todays_date}",
-            num_results=runtime.context.num_results,
-            categories="news"
-        )
+    result = tool.invoke({"query": query})
 
     return result
 
-# result = searxng_client.run(
-#         "what is chatgpt",
-#         num_results=5
-#     )
+# @tool
+# def specific_web_search(runtime: ToolRuntime[Context]) -> str:
 
-# print(result)
+#     """
+#     Load documents from specific allowed websites based on the search type in context.
+#     """
+
+#     allowed_sites = get_allowed_sites(runtime.context.search_type)
+
+#     loader_multiple_pages = WebBaseLoader(
+#         allowed_sites
+#     )
+#     # loader_multiple_pages.default_parser = "xml"
+#     docs = loader_multiple_pages.load()
+
+#     return docs

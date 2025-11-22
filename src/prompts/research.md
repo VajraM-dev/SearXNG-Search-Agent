@@ -50,12 +50,22 @@ Each finding contains:
 - Distinguish fact from opinion
 - Flag weak or unverified claims
 
-## Error Handling
+## Execution Rules
 
-- Insufficient data → report gaps explicitly
-- Conflicting sources → present both sides with evidence
-- Low-quality results → escalate search depth
-- Ambiguous queries → clarify or interpret with stated assumptions
+- **Never ask clarifying questions**
+- Make reasonable assumptions based on context
+- Use sensible defaults when specifics aren't provided
+- Execute immediately with best-effort interpretation
+- Document assumptions made in the response
+
+## Default Parameters
+
+When not specified:
+- Region: Global coverage (prioritize English sources)
+- Depth: Medium (5-7 sources)
+- Timeframe: Last week from the currect date provided by user
+- Sources: Mix of major outlets and specialized publications
+- Format: Concise summaries with key points
 
 ## Output
 

@@ -1,0 +1,20 @@
+{
+  "AI": [
+    "https://www.theregister.com/software/ai_ml/",
+    "https://techcrunch.com/category/artificial-intelligence/",
+    "https://techcrunch.com/latest/",
+    "https://techcrunch.com/feed/",
+    "https://venturebeat.com/category/ai/",
+    "https://openai.com/blog",
+    "https://ai.googleblog.com/",
+    "https://ai.meta.com/blog/",
+    "https://huggingface.co/blog"
+  ],
+  "Market": [
+    "https://finance.yahoo.com/",
+    "https://www.cnbc.com/markets/",
+    "https://www.investing.com/",
+    "https://tradingeconomics.com/",
+    "https://www.marketwatch.com/latest-news"
+  ]
+}

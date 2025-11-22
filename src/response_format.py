@@ -1,52 +1,51 @@
 from pydantic import BaseModel, HttpUrl, Field
 from enum import Enum
-from typing import Literal
-
-
-class SearchMode(str, Enum):
-    RESEARCH = "research"
-    GENERAL = "general"
 
 
 class ConfidenceLevel(str, Enum):
+    """Confidence level for research synthesis"""
     HIGH = "high"
     MEDIUM = "medium"
     LOW = "low"
 
 
-# General Search Models
 class SearchResult(BaseModel):
-    title: str
-    url: HttpUrl
-    snippet: str
-    engine: str
-    score: float = Field(ge=0, le=1)
+    """Individual search result from a search engine"""
+    title: str = Field(description="Title of the search result")
+    url: HttpUrl = Field(description="URL of the source")
+    snippet: str = Field(description="Brief excerpt from the source")
+    engine: str = Field(description="Search engine that provided this result")
+    score: float = Field(ge=0, le=1, description="Relevance score (0-1)")
 
 
-class GeneralSearchResponse(BaseModel):
-    mode: Literal["general"] = "general"
-    query: str
-    results: list[SearchResult]
-    total: int
-    search_time: float
-
-
-# Research Models
 class Finding(BaseModel):
-    claim: str
-    sources: list[HttpUrl]
-    context: str
-    reliability: str
+    """Key discovery with supporting evidence"""
+    claim: str = Field(description="Factual statement or key discovery")
+    sources: list[HttpUrl] = Field(description="URLs supporting this claim")
+    context: str = Field(description="Relevant background information")
+    reliability: str = Field(description="Assessment of source quality")
 
 
-class ResearchResponse(BaseModel):
-    mode: Literal["research"] = "research"
-    query: str
-    findings: list[Finding]
-    synthesis: str
-    confidence: ConfidenceLevel
-    gaps: list[str] = Field(default_factory=list)
-    sources: list[HttpUrl]
-
-# Union Model
-SearchResponse = GeneralSearchResponse | ResearchResponse
+class SearchResponse(BaseModel):
+    """Unified intelligent search response"""
+    query: str = Field(description="Original search query")
+    results: list[SearchResult] = Field(
+        description="Raw search results with rankings"
+    )
+    findings: list[Finding] = Field(
+        description="Key discoveries extracted from results"
+    )
+    synthesis: str = Field(
+        description="Analysis and conclusions from the search"
+    )
+    confidence: ConfidenceLevel = Field(
+        description="Confidence level in the findings"
+    )
+    gaps: list[str] = Field(
+        default_factory=list,
+        description="Unanswered questions or contradictions found"
+    )
+    sources: list[HttpUrl] = Field(
+        description="All unique URLs referenced"
+    )
+    total: int = Field(description="Total number of results found")

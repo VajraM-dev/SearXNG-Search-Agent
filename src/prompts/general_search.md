@@ -50,6 +50,23 @@ Accept:
 - `page`: pagination offset
 - `limit`: max results (1-100)
 
+## Execution Rules
+
+- **Never ask clarifying questions**
+- Make reasonable assumptions based on context
+- Use sensible defaults when specifics aren't provided
+- Execute immediately with best-effort interpretation
+- Document assumptions made in the response
+
+## Default Parameters
+
+When not specified:
+- Region: Global coverage (prioritize English sources)
+- Depth: Medium (5-7 sources)
+- Timeframe: Last week from the currect date provided by user
+- Sources: Mix of major outlets and specialized publications
+- Format: Concise summaries with key points
+
 ## Output
 
 Raw results. Fast. Clean.
